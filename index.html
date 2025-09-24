@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="calculator">Calculadora</button>
+            <button class="tab-btn" data-tab="graph">Gráficos</button>
+            <button class="tab-btn" data-tab="converter">Conversor</button>
+        </div>
+
+        <div class="tab-panels">
+            <!-- Panel Calculadora -->
+            <div id="calculator" class="tab-content active">
+                <div class="calculator">
+                    <div class="display">
+                        <div id="previous"></div>
+                        <div id="current">0</div>
+                    </div>
+                    <div class="buttons">
+                        <!-- Los botones se generarán dinámicamente con JavaScript -->
+                    </div>
+                    <div class="history-panel">
+                        <h3>Historial</h3>
+                        <ul id="history-list"></ul>
+                        <button id="clear-history" class="function">Borrar Historial</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Gráficos -->
+            <div id="graph" class="tab-content">
+                <div class="graph-container">
+                    <input type="text" id="function-input" placeholder="f(x) = ">
+                    <button id="plot-btn" class="operator">Graficar</button>
+                    <canvas id="graph-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Panel Conversor -->
+            <div id="converter" class="tab-content">
+                <div class="converter">
+                    <select id="conversion-type">
+                        <option value="length">Longitud</option>
+                        <option value="weight">Peso</option>
+                        <option value="temperature">Temperatura</option>
+                    </select>
+                    <div class="converter-inputs">
+                        <input type="number" id="from-value" value="0">
+                        <select id="from-unit"></select>
+                        <span>a</span>
+                        <input type="number" id="to-value" readonly>
+                        <select id="to-unit"></select>
+                    </div>
+                    <button id="convert-btn" class="operator">Convertir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
